@@ -452,11 +452,11 @@
             <div class="hero-copy">
                 <p class="eyebrow">CloudNav Privacy Policy</p>
                 <h1>Private by default. Your journeys, your choice.</h1>
-                <p>CloudNav is an offline-first GPS utility and trip recorder. It includes optional Exploration Studio tools, free library backups, and optional private iCloud sync. This policy explains how these features handle your information.</p>
+                <p>CloudNav is an offline-first GPS utility and trip recorder. It includes optional live location sharing, Exploration Studio tools, free library backups, and optional private iCloud sync. This policy explains how these features handle your information.</p>
                 <div class="meta-row" aria-label="Policy summary">
-                    <span class="meta-pill">Last updated: November 17, 2026</span>
+                    <span class="meta-pill">Last updated: December 14, 2026</span>
                     <span class="meta-pill">No account required</span>
-                    <span class="meta-pill">No CloudNav server storage</span>
+                    <span class="meta-pill">Live Location Sharing is opt-in</span>
                 </div>
             </div>
             <aside class="snapshot" aria-label="Privacy summary">
@@ -466,6 +466,7 @@
                     <ul class="snapshot-list">
                         <li>Location is used to show latitude, longitude, altitude, speed, heading, and accuracy.</li>
                         <li>Trips and saved places are local unless you enable private iCloud sync or choose to export or share them.</li>
+                        <li>When you start Live Location Sharing, your latest position is sent to Firebase for people using your invite or approved request.</li>
                         <li>CloudNav does not sell personal information, run advertising trackers, or create user profiles.</li>
                     </ul>
                 </div>
@@ -480,6 +481,7 @@
                     <a href="#information">Information handled</a>
                     <a href="#use">How it is used</a>
                     <a href="#storage">Storage and sharing</a>
+                    <a href="#live-sharing">Live Location Sharing</a>
                     <a href="#permissions">Permissions</a>
                     <a href="#choices">Your choices</a>
                     <a href="#children">Children</a>
@@ -491,7 +493,7 @@
             <div class="policy">
                 <section class="highlight" id="overview">
                     <h2>Overview</h2>
-                    <p><strong>CloudNav is designed to be private by default.</strong> The app does not require an account, does not track you across apps or websites, and does not save your location data to CloudNav servers.</p>
+                    <p><strong>CloudNav is designed to be private by default.</strong> You don’t need to register a CloudNav account, and the app does not track you across apps or websites. Local GPS and trip recording do not require you to turn on Live Location Sharing.</p>
                     <p>CloudNav uses information available on your device for GPS readings, saved places, trip recording, replay, graphs, GPX export, route planning, reports, backups, and optional private iCloud sync. Core GPS tools and unlimited ordinary trips remain free. Optional lifetime Pro and voluntary tips are handled by Apple's App Store.</p>
                 </section>
 
@@ -527,7 +529,7 @@
                 <section id="storage">
                     <h2>Storage and sharing</h2>
                     <h3>Local storage</h3>
-                    <p>Trips, GPS samples, waypoints, saved places, route plans, cockpit layouts, and preferences are stored locally. CloudNav does not operate a developer tracking or location-storage server. Editing creates copies and preserves originals. Unfinished recordings stay local and require explicit resume after recovery.</p>
+                    <p>Trip history, GPS samples saved to your library, waypoints, saved places, route plans, cockpit layouts, and preferences are stored locally unless you enable a supported sync or choose to export them. Live Location Sharing is separate from your trip library. Editing creates copies and preserves originals. Unfinished recordings stay local and require explicit resume after recovery.</p>
                     <h3>Optional private iCloud sync</h3>
                     <p>Sync is off by default. If you enable it, CloudNav sends completed trips, saved places, plans, and the information within them to your private CloudKit database through Apple's iCloud service. This includes precise route coordinates, timestamps, elevations, waypoint names and notes. The data is associated with your iCloud account, is not published to other CloudNav users, and is handled under Apple's iCloud privacy terms and account settings. CloudNav does not provide developer access to your private journey library.</p>
                     <p>Sync runs while the app is open and requires the same iCloud account, connectivity, and available iCloud storage. Unfinished recordings and cockpit layouts are not included in this sync. A local hash of the CloudKit account identifier helps prevent silently mixing different accounts; sync journals and deletion markers are used to reconcile changes. These are not used for advertising or analytics.</p>
@@ -544,9 +546,18 @@
                     <p>Apple handles payments. CloudNav uses StoreKit product and verified transaction information to check Pro ownership, process optional purchases, and restore an existing lifetime unlock. It does not receive your payment-card or bank details. Pro is a non-consumable one-time purchase, not a subscription. Tips are separate repeatable consumable purchases and unlock no features. Successful Pro trial actions are counted locally; normal recordings, ordinary GPX exports, backups and sync are not trial actions. No CloudNav login is required.</p>
                 </section>
 
+                <section id="live-sharing">
+                    <h2>Live Location Sharing</h2>
+                    <p>Live Location Sharing is off until you explicitly start it. It sends your latest precise position, accuracy, timestamps, and speed and direction when available to Google Firebase Realtime Database. Firebase Authentication creates pseudonymous identifiers for the sender and recipients to operate the service. You do not provide a name, email address, or phone number to use this feature. Following an invite does not send the recipient’s GPS location to the sender.</p>
+                    <p>Anyone with your private invite link can follow until the share ends or expires, so only send it to people you trust. If you use a four-digit PIN, Firebase stores the code, request and confirmation details, and related identifiers to let you approve or deny a specific recipient. A PIN by itself does not disclose your location. Recipients can save or forward information they already received; ending a share cannot recall it.</p>
+                    <p>Each share lasts at most two hours. Firebase stores the latest fix, not a live route history. When you tap <strong>Stop Sharing</strong>, new uploads stop on your device. An online stop revokes the share after the server confirms deletion; if you are offline, the last fix may remain accessible until revocation succeeds or the share expires. Expiry blocks access even when a stored record has not yet been removed. Expired records can remain until cleanup; Firebase sign-in identifiers are not deleted automatically when a share ends.</p>
+                    <p>Firebase processes short-lived network and service information, such as IP addresses and user-agent information; see <a href="https://firebase.google.com/support/privacy">Firebase privacy and retention information</a>. If the recipient opens the in-app map, the viewed area is sent to Apple Maps to load the map. CloudNav uses live sharing data to provide the feature, not for advertising, profiling, or cross-app tracking.</p>
+                    <p>You can withdraw sharing consent by tapping Stop Sharing or revoke location permission in iPhone Settings. For help requesting deletion of server-side sharing or authentication data, contact CloudNav Support using the address below so we can work with you to identify the relevant data. Do not send an active invite link. Live Location Sharing requires internet and is not an emergency service.</p>
+                </section>
+
                 <section id="permissions">
                     <h2>Location permission</h2>
-                    <p>CloudNav requests location access when you choose to use GPS or recording, not as a requirement to finish onboarding. A user-started recording can use background location while the screen is locked. You can grant, deny, or revoke access in iPhone Settings. GPS availability depends on device and environment; force quit, reboot, permission changes or power loss can interrupt recording. Missing positions are not reconstructed.</p>
+                    <p>CloudNav requests location access when you choose to use GPS, recording, or live sharing, not as a requirement to finish onboarding. User-started recording and live sharing can use background location while the screen is locked. You can grant, deny, or revoke access in iPhone Settings. GPS availability depends on device and environment; force quit, reboot, permission changes or power loss can interrupt recording or sharing. Missing positions are not reconstructed.</p>
                 </section>
 
                 <section id="choices">
@@ -563,7 +574,7 @@
 
                 <section id="children">
                     <h2>Children's privacy</h2>
-                    <p>CloudNav does not knowingly collect personal information from children. Because CloudNav does not require accounts and does not store user data on CloudNav servers, the app is designed to minimize the information it handles. Parents or guardians can manage location access through device settings.</p>
+                    <p>CloudNav does not knowingly collect personal information from children. Parents or guardians can manage location access through device settings. If you believe a child has shared personal data through CloudNav, contact support using the address below.</p>
                 </section>
 
                 <section id="updates">
